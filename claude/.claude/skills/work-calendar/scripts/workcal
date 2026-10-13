@@ -1,0 +1,10 @@
+#!/bin/bash
+# Compiles workcal.swift on first use or after it changes, then runs it.
+set -e
+here="$(cd "$(dirname "$0")" && pwd)"
+bin="$HOME/.cache/workcal/workcal"
+if [ ! -x "$bin" ] || [ "$here/workcal.swift" -nt "$bin" ]; then
+  mkdir -p "$(dirname "$bin")"
+  swiftc -O -o "$bin" "$here/workcal.swift"
+fi
+exec "$bin" "$@"
