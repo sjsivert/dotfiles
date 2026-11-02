@@ -6,7 +6,7 @@
 anki
 chatgpt
 claude
-cleanshot
+cleanshot  # held at 4.8.11, see darwin.nix
 cursor
 discord
 flux-app

@@ -71,4 +71,15 @@ in
     PrefsCustomFolder = "/Users/${user}/dotfiles/macos/iterm2";
     LoadPrefsFromCustomFolder = true;
   };
+
+  # CleanShot stays on 4.8.11. Homebrew only has the latest version, so the
+  # app was installed from the 4.8.11 DMG and Homebrew holds it with
+  # `brew pin --cask cleanshot`, which lives in Homebrew, not in this repo.
+  # On a new Mac, replace the app with
+  # https://updates.getcleanshot.com/v3/CleanShot-X-4.8.11.dmg and pin it.
+  # These turn off the app's own updater.
+  system.defaults.CustomUserPreferences."pl.maketheweb.cleanshotx" = {
+    SUEnableAutomaticChecks = false;
+    SUAutomaticallyUpdate = false;
+  };
 }
