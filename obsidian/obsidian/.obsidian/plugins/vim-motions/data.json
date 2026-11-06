@@ -177,5 +177,8 @@
   "persistedMarks": [],
   "harpoonPins": [],
   "persistedJumpList": [],
-  "persistedFolds": {}
+  "persistedFolds": {},
+  "configOverrides": {
+    "clipboard": "unnamed"
+  }
 }
