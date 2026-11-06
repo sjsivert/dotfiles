@@ -50,6 +50,9 @@ export PATH="$HOME/.local/bin:$PATH"
 # Add Cargo bins to path
 export PATH="$PATH:$HOME/.cargo/bin"
 
+# Add Go bins to path
+export PATH="$PATH:$(go env GOPATH)/bin"
+
 # Nix. The installer hooks into /etc/zshrc, but macOS updates reset that file
 if [ -e '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh' ]; then
   . '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh'
