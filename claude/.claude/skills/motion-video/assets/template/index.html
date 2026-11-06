@@ -17,7 +17,8 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
 /* Type scale for a 1080p screen read from a few metres. */
 .txt{position:absolute;white-space:nowrap;visibility:hidden}
 .line{display:block;overflow:hidden;padding:0 .04em .12em 0;margin-bottom:-.12em}
-.line>span{display:inline-block;will-change:transform}
+/* No will-change here: Chrome then rasterizes the text once and blurs it when a parent scales up. */
+.line>span{display:inline-block}
 .eyebrow{font-weight:700;font-size:30px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink)}
 .h1{font-weight:700;font-size:128px;line-height:1.04;letter-spacing:-.02em}
 .h2{font-weight:400;font-size:60px;line-height:1.22;color:var(--muted)}
@@ -33,7 +34,8 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
   <div id="layers"></div>
 </div>
 
-<!-- Order matters: kit, timeline, map/data helpers, scenes, main. -->
+<!-- Order matters: kit, (beats), timeline, map/data helpers, scenes, main.
+     With music, add <script src="data/beats.js"></script> just before timeline.js. -->
 <script src="src/kit.js"></script>
 <script src="src/timeline.js"></script>
 <script src="scenes/intro.js"></script>
