@@ -3053,5 +3053,7 @@
 	</data>
 	<key>WrapDroppedFilenamesInQuotesWhenPasting</key>
 	<true/>
+	<key>findMode_iTerm</key>
+	<integer>0</integer>
 </dict>
 </plist>
