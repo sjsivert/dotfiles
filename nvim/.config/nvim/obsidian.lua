@@ -2,6 +2,7 @@
 -- Window nav (<C-w>, <C-h/j/k/l>) stays in the Leader Hotkeys plugin so it works outside the editor.
 
 vim.g.mapleader = " "
+vim.opt.clipboard = "unnamed"
 
 local leader = {
   -- top level
