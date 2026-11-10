@@ -1,9 +1,8 @@
 # Ghostty. Links to ~/.config/ghostty through home.nix (not stow).
 # Run `ghostty +show-config --default --docs` for every option.
 
-# Same font as the iTerm2 profile. Ligatures are on by default.
-font-family = Monaspace Neon
-font-size = 12
+# No font set: Ghostty's own default (JetBrains Mono, size 13).
+# The iTerm2 profile used Monaspace Neon 12.
 
 # Nord, as in tmux (nord-tmux), alacritty and termite. nvim uses Catppuccin
 # Frappe. `ghostty +list-themes` previews the others.
@@ -13,8 +12,9 @@ cursor-style-blink = true
 scrollbar = never
 
 # Minimal window: no title bar and no close, minimize and zoom buttons.
-# Move windows with ctrl-cmd and drag (darwin.nix), resize from the edges.
-macos-titlebar-style = hidden
+# macos-titlebar-style = hidden left the bar in place, window-decoration
+# removes it. Move windows with ctrl-cmd and drag (darwin.nix).
+window-decoration = false
 window-padding-x = 8
 window-padding-y = 6
 window-padding-balance = true
