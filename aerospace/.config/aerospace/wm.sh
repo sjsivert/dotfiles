@@ -121,6 +121,10 @@ to_yabai() {
       return 1
     fi
   fi
+  # AeroSpace started Sketchybar, and it shows AeroSpace's workspaces.
+  if pgrep -xq sketchybar; then
+    run pkill -x sketchybar
+  fi
 
   if ! yabai_answers >/dev/null 2>&1; then
     run yabai --start-service
@@ -150,7 +154,7 @@ to_yabai() {
 }
 
 status() {
-  for p in AeroSpace yabai skhd borders; do
+  for p in AeroSpace yabai skhd borders sketchybar; do
     if pgrep -xq "$p"; then echo "$p runs"; else echo "$p does not run"; fi
   done
 }

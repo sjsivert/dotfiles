@@ -5,6 +5,7 @@
 autojump
 bat
 bfg-repo-cleaner
+choose-gui  # alt-g in aerospace/ picks a window with it
 direnv
 docker-compose
 duckdb
@@ -38,6 +39,7 @@ poppler-utils  # pdftoppm and pdftotext: ranger/.config/ranger/scope.sh previews
 ranger
 ripdrag  # drag files out of the terminal. ranger/.config/ranger/rc.conf maps it to C-o.
 ripgrep
+sketchybar  # the bar with the AeroSpace workspaces (sketchybar/)
 speedtest-cli
 starship
 stow

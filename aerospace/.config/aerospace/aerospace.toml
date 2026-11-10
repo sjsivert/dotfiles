@@ -21,20 +21,36 @@ gaps.inner.vertical = 15
 gaps.outer.left = 0
 gaps.outer.bottom = 0
 gaps.outer.top = 0
-gaps.outer.right = 0
+# Room for Sketchybar along the right edge of the main monitor: 8 margin,
+# 40 bar and the 15 gap.
+gaps.outer.right = [{ monitor.main = 63 }, 0]
 
 # New: when focus moves to the other monitor, the mouse moves there too, but
 # only if it is not on that monitor already. Remove the line to turn it off.
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 
 # The border around the focused window, as in yabairc. If borders already
-# runs, it takes the new settings and exits.
+# runs, it takes the new settings and exits. Sketchybar does the same.
 after-startup-command = [
   'exec-and-forget /etc/profiles/per-user/$USER/bin/borders active_color=0xff8caaee inactive_color=0x00000000 width=4.0',
+  'exec-and-forget sketchybar',
+]
+
+# Tell Sketchybar (sketchybar/) which workspace has focus.
+exec-on-workspace-change = [
+  '/bin/bash',
+  '-c',
+  'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE',
 ]
 
 # Workspaces that stay in the menu bar list when they are empty.
 persistent-workspaces = ['1', '2', '3', '4', '5']
+
+# GUI apps do not get the Nix profile on PATH, so commands AeroSpace runs
+# would not find sketchybar or choose. The Homebrew part is AeroSpace's own
+# default.
+[exec.env-vars]
+PATH = '/etc/profiles/per-user/${USER}/bin:/opt/homebrew/bin:/opt/homebrew/sbin:${PATH}'
 
 # As under yabai: 1-4 on the main monitor, 5 on the laptop. When the monitor
 # sleeps or is unplugged, AeroSpace moves them to the laptop, and back when it
@@ -70,13 +86,17 @@ run = 'layout floating'
 if = 'test %{app-name} ~= wispr'
 run = 'layout floating'
 
+# The window alt-g opens.
+[[on-window-detected]]
+if = 'test %{app-name} = choose'
+run = 'layout floating'
+
 # Not in yabairc: Finder floats, as in the DevOps Toolbox video.
 [[on-window-detected]]
 if = 'test %{app-bundle-id} = com.apple.finder'
 run = 'layout floating'
 
-# yabairc also sent new iTerm windows to 2. Here they open where you are,
-# so the window alt-g opens stays on the workspace you search from.
+# yabairc also sent new iTerm windows to 2. Here they open where you are.
 [[on-window-detected]]
 if = 'test %{app-bundle-id} = com.microsoft.VSCode'
 run = 'move-node-to-workspace 2'
@@ -167,8 +187,9 @@ alt-shift-9 = 'move-node-to-workspace --focus-follows-window 9'
 # no command for that, so this goes back first and then fetches the window.
 alt-shift-b = '''exec-and-forget w=$(aerospace list-windows --focused --format '%{window-id}') && aerospace workspace-back-and-forth && aerospace move-node-to-workspace --window-id "$w" "$(aerospace list-workspaces --focused)" && aerospace focus --window-id "$w"'''
 
-# New: search all windows with fzf and jump to the one you pick. See aw.sh.
-alt-g = 'exec-and-forget ~/.config/aerospace/aw.sh --open'
+# New: search all windows in a choose window and jump to the one you pick.
+# See aw.sh.
+alt-g = 'exec-and-forget ~/.config/aerospace/aw.sh --gui'
 
 # New: service mode. Press alt-shift-; and then one of the keys below.
 alt-shift-semicolon = 'mode service'

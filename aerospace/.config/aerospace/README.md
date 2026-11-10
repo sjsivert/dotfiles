@@ -135,7 +135,7 @@ Ikonet i menylinjen viser hvilket workspace du står på.
 
 | Tast | Gjør |
 |---|---|
-| `alt-g` | Søk i alle vinduer med fzf og hopp til det du velger. Escape tar deg tilbake. |
+| `alt-g` | Søk i alle vinduer i en søkeboks og hopp til det du velger. Escape lukker den. |
 | `alt-tab` | Workspacet du var på sist |
 | `alt-6` … `alt-9` | Workspace 6–9. De åpner på skjermen som har fokus. |
 | `alt-shift-;` | Service mode. Trykk så en av tastene under. |
@@ -147,9 +147,9 @@ Ikonet i menylinjen viser hvilket workspace du står på.
 Musen følger med når fokus bytter skjerm. Det er nytt. Fjern linjen
 `on-focused-monitor-changed` i configen hvis du ikke liker det.
 
-`alt-g` åpner et nytt iTerm-vindu som kjører `aw.sh`, slik videoen gjør med
-Ghostty. Vinduet flyter og lukker seg når du har valgt. I en terminal gjør
-`aw` det samme uten nytt vindu.
+`alt-g` åpner en søkeboks fra `choose` midt på skjermen. Videoen åpner en
+terminal med fzf, men et nytt iTerm-vindu tok tid og dyttet de andre
+vinduene til side et øyeblikk. I en terminal gjør `aw` det samme med fzf.
 
 **ctrl-cmd + dra** hvor som helst i et vindu flytter det. Det er en
 innstilling for hele macOS, satt i `darwin.nix`, og den gjelder også under
@@ -229,8 +229,10 @@ Den første halvtimen:
       `alt-shift-3` (du blir med), og `alt-shift-b`. ctrl-cmd + dra.
 - [ ] **Størrelse.** `ctrl-cmd-h/j/k/l` og `alt-b`.
 - [ ] **Vindussøk.** `alt-g` fra Chrome, skriv noe, Enter. Havner du i
-      vinduet? `alt-g` og Escape: er du tilbake der du var? `aw` i en
-      terminal.
+      vinduet? `alt-g` og Escape: skjer ingenting? `aw` i en terminal.
+- [ ] **Sketchybar.** Følger den blå boksen med når du bytter workspace?
+      Blir et tall hvitt når du sender et vindu dit, og grått når du lukker
+      det siste vinduet der?
 - [ ] **Regler.** VS Code havner på 2, og Teams-vinduer på 5. Et nytt
       iTerm-vindu åpner der du står. System Settings og Finder flyter.
 - [ ] **cmd-tab** til et program på et annet workspace. AeroSpace skal bytte
@@ -266,18 +268,23 @@ yabai regner med separate Spaces. Skal du tilbake til yabai etterpå, slår du
 den på igjen med `-bool false` og logger ut. Dette er ikke prøvd på denne
 maskinen.
 
-## TODO: Sketchybar
+## Sketchybar
 
-Fra videoen, og venter til du har bestemt deg for AeroSpace. Sketchybar
-erstatter menylinjen og kan vise workspacene og hva som kjører på dem.
+Som i videoen ligger en bar langs høyre kant av hovedskjermen. Den viser
+workspace 1–9: det med fokus i en blå boks, de med vinduer i hvitt og de tomme
+i grått. 6–9 vises bare når de har vinduer. Klikk på et tall for å gå dit.
+macOS-menylinjen er som før.
 
-- Legg `sketchybar` til i `packages/nix.txt` eller `brews.txt`, og lag en
-  stow-pakke `sketchybar/` for configen.
-- Start den fra `after-startup-command`, og si fra om workspace-bytter med
-  `exec-on-workspace-change` (`sketchybar --trigger aerospace_workspace_change`).
-- Gi plass til baren med `gaps.outer.top`.
-- Oppskrift: <https://nikitabobko.github.io/AeroSpace/goodies#show-aerospace-workspaces-in-sketchybar>.
-  Konfigurasjonen fra videoen ligger i <https://github.com/omerxx/dotfiles>.
+- AeroSpace starter Sketchybar og sier fra når du bytter workspace.
+  `wm.sh yabai` stopper den.
+- Configen ligger i `~/.config/sketchybar` (stow-pakken `sketchybar/`). Kjør
+  `sketchybar --reload` etter en endring.
+- Baren er 40 piksler bred og står 8 fra kanten. `gaps.outer.right` i
+  `aerospace.toml` holder av plass til den. Endrer du bredden, endrer du
+  begge.
+- Videoen viser også ikoner for programmene på hvert workspace. Det krever
+  fonten `sketchybar-app-font`. Konfigurasjonen fra videoen ligger i
+  <https://github.com/omerxx/dotfiles>.
 
 ## Hvis du beholder AeroSpace
 
@@ -290,4 +297,3 @@ erstatter menylinjen og kan vise workspacene og hva som kjører på dem.
 5. Slå SIP helt på igjen fra Recovery med `csrutil enable`, og fjern
    sudoers-linjen for `yabai --load-sa`.
 6. Slett `wm.sh` og testdelene av denne filen.
-7. Gjør TODO-en for Sketchybar over.

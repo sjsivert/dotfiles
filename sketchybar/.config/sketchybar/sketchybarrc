@@ -1,0 +1,41 @@
+#!/bin/sh
+# Sketchybar, on trial with AeroSpace (aerospace/). A bar down the right edge
+# of the main monitor, as in the DevOps Toolbox video, with the AeroSpace
+# workspaces: the focused one in a blue box, the ones with windows white and
+# the empty ones grey. 6-9 show only while they have windows. Click a number
+# to go there.
+#
+# AeroSpace starts Sketchybar and triggers aerospace_workspace_change. Run
+# `sketchybar --reload` after changing this file.
+#
+#   https://felixkratz.github.io/SketchyBar/
+
+font="Hack Nerd Font"
+
+# The bar is 40 wide, 8 from the edge. aerospace.toml leaves room for it.
+sketchybar --bar position=right height=40 margin=8 y_offset=8 \
+  corner_radius=10 color=0xd91e1e2e blur_radius=20 display=main \
+  sticky=on padding_left=8 padding_right=8
+
+sketchybar --default icon.drawing=off \
+  label.font="$font:Bold:15.0" label.color=0xffcad3f5 \
+  label.align=center label.width=26 \
+  background.color=0x00000000 background.corner_radius=6 \
+  background.height=26 \
+  background.padding_left=3 background.padding_right=3
+
+sketchybar --add event aerospace_workspace_change
+
+for ws in 1 2 3 4 5 6 7 8 9; do
+  sketchybar --add item "space.$ws" left \
+    --set "space.$ws" label="$ws" click_script="aerospace workspace $ws"
+done
+
+# One hidden item colours all nine, so each change asks AeroSpace once.
+sketchybar --add item workspaces left \
+  --set workspaces drawing=off updates=on \
+  script="$CONFIG_DIR/plugins/workspaces.sh" \
+  --subscribe workspaces aerospace_workspace_change front_app_switched \
+  space_windows_change display_change system_woke
+
+sketchybar --update
