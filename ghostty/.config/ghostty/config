@@ -11,10 +11,12 @@ theme = Nord
 cursor-style-blink = true
 scrollbar = never
 
-# Minimal window: no title bar and no close, minimize and zoom buttons.
-# macos-titlebar-style = hidden left the bar in place, window-decoration
-# removes it. Move windows with ctrl-cmd and drag (darwin.nix).
-window-decoration = false
+# Minimal window: no title bar and no close, minimize and zoom buttons, but
+# the window keeps its rounded corners. window-decoration = false also removes
+# the bar, but makes the corners square. Needs a full restart of Ghostty
+# (cmd+Q), not just a config reload. Move windows with ctrl-cmd and drag
+# (darwin.nix).
+macos-titlebar-style = hidden
 window-padding-x = 8
 window-padding-y = 6
 window-padding-balance = true
