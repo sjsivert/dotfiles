@@ -55,8 +55,14 @@ alias claudeyolo="CLAUDE_CODE_NO_FLICKER=1 claude --dangerously-skip-permissions
 alias claude="CLAUDE_CODE_NO_FLICKER=1 claude"
 alias claudesafe="CLAUDE_CODE_NO_FLICKER=1 claude --sandbox"
 alias lgs="node ~/code/gitreview/bin/gitreview.js"
+alias spf="superfile"
 
 
 
 # Second Claude Code profile (own login, shares skills/agents/settings via symlinks)
 alias claude-ent='CLAUDE_CONFIG_DIR=$HOME/.claude-enterprise claude'
+
+# aw: jump to any window with fzf. Needs AeroSpace, see aerospace/.
+if [[ -x ~/.config/aerospace/aw.sh ]]; then
+  alias aw=~/.config/aerospace/aw.sh
+fi

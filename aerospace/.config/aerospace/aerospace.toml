@@ -70,8 +70,15 @@ run = 'layout floating'
 if = 'test %{app-name} ~= wispr'
 run = 'layout floating'
 
+# Not in yabairc: Finder floats, as in the DevOps Toolbox video.
 [[on-window-detected]]
-if = 'test %{app-bundle-id} = com.googlecode.iterm2 || test %{app-bundle-id} = com.microsoft.VSCode'
+if = 'test %{app-bundle-id} = com.apple.finder'
+run = 'layout floating'
+
+# yabairc also sent new iTerm windows to 2. Here they open where you are,
+# so the window alt-g opens stays on the workspace you search from.
+[[on-window-detected]]
+if = 'test %{app-bundle-id} = com.microsoft.VSCode'
 run = 'move-node-to-workspace 2'
 
 [[on-window-detected]]
@@ -146,19 +153,22 @@ alt-9 = 'workspace 9'
 # New: the workspace you were on before.
 alt-tab = 'workspace-back-and-forth'
 
-# Send the window to a workspace and stay where you are.
-alt-shift-1 = 'move-node-to-workspace 1'
-alt-shift-2 = 'move-node-to-workspace 2'
-alt-shift-3 = 'move-node-to-workspace 3'
-alt-shift-4 = 'move-node-to-workspace 4'
-alt-shift-5 = 'move-node-to-workspace 5'
-alt-shift-6 = 'move-node-to-workspace 6'
-alt-shift-7 = 'move-node-to-workspace 7'
-alt-shift-8 = 'move-node-to-workspace 8'
-alt-shift-9 = 'move-node-to-workspace 9'
+# Send the window to a workspace and go with it. skhd stayed behind.
+alt-shift-1 = 'move-node-to-workspace --focus-follows-window 1'
+alt-shift-2 = 'move-node-to-workspace --focus-follows-window 2'
+alt-shift-3 = 'move-node-to-workspace --focus-follows-window 3'
+alt-shift-4 = 'move-node-to-workspace --focus-follows-window 4'
+alt-shift-5 = 'move-node-to-workspace --focus-follows-window 5'
+alt-shift-6 = 'move-node-to-workspace --focus-follows-window 6'
+alt-shift-7 = 'move-node-to-workspace --focus-follows-window 7'
+alt-shift-8 = 'move-node-to-workspace --focus-follows-window 8'
+alt-shift-9 = 'move-node-to-workspace --focus-follows-window 9'
 # Send the window to the previous workspace and go with it. AeroSpace has
 # no command for that, so this goes back first and then fetches the window.
 alt-shift-b = '''exec-and-forget w=$(aerospace list-windows --focused --format '%{window-id}') && aerospace workspace-back-and-forth && aerospace move-node-to-workspace --window-id "$w" "$(aerospace list-workspaces --focused)" && aerospace focus --window-id "$w"'''
+
+# New: search all windows with fzf and jump to the one you pick. See aw.sh.
+alt-g = 'exec-and-forget ~/.config/aerospace/aw.sh --open'
 
 # New: service mode. Press alt-shift-; and then one of the keys below.
 alt-shift-semicolon = 'mode service'

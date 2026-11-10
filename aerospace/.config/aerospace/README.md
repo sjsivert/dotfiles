@@ -109,7 +109,6 @@ Ikonet i menylinjen viser hvilket workspace du står på.
 | `alt-p` / `alt-n` | Neste og forrige vindu på workspacet. Sykler gjennom en stabel. |
 | `alt-shift-p` | Den andre skjermen |
 | `alt-1` … `alt-5` | Workspace 1–5. 1–4 er på hovedskjermen, 5 på laptopen. |
-| `alt-shift-1` … `alt-shift-9` | Send vinduet til et workspace, og bli stående |
 | `alt-shift-b` | Send vinduet til forrige workspace, og bli med |
 | `alt-ctrl-shift-h/j/k/l` | Stable vinduet med naboen |
 | `alt-e` / `alt-s` | Fliser / stabel |
@@ -124,6 +123,7 @@ Ikonet i menylinjen viser hvilket workspace du står på.
 
 | Tast | yabai | AeroSpace |
 |---|---|---|
+| `alt-shift-1` … `alt-shift-9` | Sender vinduet, og du blir stående | Sender vinduet, og du blir med, som i videoen |
 | `alt-shift-h/j/k/l` | Bytter plass med naboen | Flytter vinduet. Ligger det ved siden av ett annet vindu, er det det samme som å bytte plass. Ved skjermkanten går det over til den andre skjermen. Over en gruppe går det inn i eller ut av gruppen. |
 | `alt-ctrl-h/j/k/l` | Bestemmer hvor neste vindu skal åpnes | Lager en gruppe av vinduet og naboen, side om side den andre veien. yabai bestemte det før vinduet åpnet. Her gjør du det etterpå. |
 | `ctrl-cmd-h/l` | Flytter skillelinjen til venstre eller høyre | Gjør vinduet smalere eller bredere. For et vindu til høyre føles det motsatt av før. |
@@ -135,6 +135,7 @@ Ikonet i menylinjen viser hvilket workspace du står på.
 
 | Tast | Gjør |
 |---|---|
+| `alt-g` | Søk i alle vinduer med fzf og hopp til det du velger. Escape tar deg tilbake. |
 | `alt-tab` | Workspacet du var på sist |
 | `alt-6` … `alt-9` | Workspace 6–9. De åpner på skjermen som har fokus. |
 | `alt-shift-;` | Service mode. Trykk så en av tastene under. |
@@ -146,14 +147,21 @@ Ikonet i menylinjen viser hvilket workspace du står på.
 Musen følger med når fokus bytter skjerm. Det er nytt. Fjern linjen
 `on-focused-monitor-changed` i configen hvis du ikke liker det.
 
+`alt-g` åpner et nytt iTerm-vindu som kjører `aw.sh`, slik videoen gjør med
+Ghostty. Vinduet flyter og lukker seg når du har valgt. I en terminal gjør
+`aw` det samme uten nytt vindu.
+
+**ctrl-cmd + dra** hvor som helst i et vindu flytter det. Det er en
+innstilling for hele macOS, satt i `darwin.nix`, og den gjelder også under
+yabai. Et program får den når det starter, så logg ut og inn etter
+`pkg switch`.
+
 ### Borte
 
 - **Speiling** (`alt-shift-x/y`). AeroSpace har ikke noe tilsvarende.
-- **alt + dra med musen.** Dra i tittellinjen for å flytte et vindu til en ny
-  plass, og dra i kanten for å endre størrelsen. Vil du dra hvor som helst i
-  vinduet, finnes ctrl-cmd + dra, men det er en innstilling for hele macOS:
-  `defaults write -g NSWindowShouldDragOnGesture -bool true`, og logg ut og
-  inn.
+- **alt + dra med musen.** Bruk ctrl-cmd + dra. Under AeroSpace kan du også
+  dra i tittellinjen for å flytte et vindu til en ny plass, og dra i kanten
+  for å endre størrelsen.
 - **Vinduer på alle workspaces** (sticky). AeroSpace støtter det ikke
   ([#2](https://github.com/nikitabobko/AeroSpace/issues/2)). Det rammer
   Chrome bilde-i-bilde, og kanskje Wispr Flow.
@@ -218,10 +226,13 @@ Den første halvtimen:
 - [ ] **Gruppe.** Tre vinduer side om side, `alt-ctrl-l` på det midterste.
       Snu gruppen med `alt-y`, og nullstill med `alt-shift-;` og så `r`.
 - [ ] **Flytte.** `alt-shift-h/l` mellom vinduer og over til laptopen.
-      `alt-shift-3`, og `alt-shift-b`.
+      `alt-shift-3` (du blir med), og `alt-shift-b`. ctrl-cmd + dra.
 - [ ] **Størrelse.** `ctrl-cmd-h/j/k/l` og `alt-b`.
-- [ ] **Regler.** Et nytt iTerm-vindu havner på 2, og Teams-vinduer på 5.
-      System Settings flyter.
+- [ ] **Vindussøk.** `alt-g` fra Chrome, skriv noe, Enter. Havner du i
+      vinduet? `alt-g` og Escape: er du tilbake der du var? `aw` i en
+      terminal.
+- [ ] **Regler.** VS Code havner på 2, og Teams-vinduer på 5. Et nytt
+      iTerm-vindu åpner der du står. System Settings og Finder flyter.
 - [ ] **cmd-tab** til et program på et annet workspace. AeroSpace skal bytte
       til det workspacet.
 - [ ] **Mission Control** (ctrl-pil opp). Ser du vinduene, gruppert etter
@@ -255,20 +266,18 @@ yabai regner med separate Spaces. Skal du tilbake til yabai etterpå, slår du
 den på igjen med `-bool false` og logger ut. Dette er ikke prøvd på denne
 maskinen.
 
-## Ekstra å prøve
+## TODO: Sketchybar
 
-Fra videoen: hopp til et hvilket som helst vindu med fzf. Lim inn i terminalen
-og kjør `aw`:
+Fra videoen, og venter til du har bestemt deg for AeroSpace. Sketchybar
+erstatter menylinjen og kan vise workspacene og hva som kjører på dem.
 
-```sh
-aw() {
-  id=$(aerospace list-windows --all --format '%{window-id}|%{workspace}|%{app-name}|%{window-title}' |
-    fzf --delimiter '|' --with-nth 2.. | cut -d'|' -f1)
-  [ -n "$id" ] && aerospace focus --window-id "$id"
-}
-```
-
-Raycast har en AeroSpace-utvidelse som gjør noe av det samme.
+- Legg `sketchybar` til i `packages/nix.txt` eller `brews.txt`, og lag en
+  stow-pakke `sketchybar/` for configen.
+- Start den fra `after-startup-command`, og si fra om workspace-bytter med
+  `exec-on-workspace-change` (`sketchybar --trigger aerospace_workspace_change`).
+- Gi plass til baren med `gaps.outer.top`.
+- Oppskrift: <https://nikitabobko.github.io/AeroSpace/goodies#show-aerospace-workspaces-in-sketchybar>.
+  Konfigurasjonen fra videoen ligger i <https://github.com/omerxx/dotfiles>.
 
 ## Hvis du beholder AeroSpace
 
@@ -281,3 +290,4 @@ Raycast har en AeroSpace-utvidelse som gjør noe av det samme.
 5. Slå SIP helt på igjen fra Recovery med `csrutil enable`, og fjern
    sudoers-linjen for `yabai --load-sa`.
 6. Slett `wm.sh` og testdelene av denne filen.
+7. Gjør TODO-en for Sketchybar over.
