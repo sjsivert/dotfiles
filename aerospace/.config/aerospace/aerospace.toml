@@ -1,0 +1,170 @@
+# AeroSpace, on trial as a replacement for yabai and skhd (yabai/.yabairc and
+# yabai/.skhdrc). A key does the same as in skhdrc wherever AeroSpace has
+# something close. README.md next to this file lists what differs and how to
+# switch between the two with wm.sh.
+#
+#   https://nikitabobko.github.io/AeroSpace/guide
+#   https://nikitabobko.github.io/AeroSpace/commands (or man aerospace-<command>)
+
+config-version = 2
+
+# wm.sh starts AeroSpace during the trial. yabai and skhd still start at
+# login, so a restart goes back to them.
+start-at-login = false
+
+# Saving this file reloads it. alt-shift-r reloads by hand.
+auto-reload-config = true
+
+# Like window_gap 15 in yabairc, with no padding at the screen edges.
+gaps.inner.horizontal = 15
+gaps.inner.vertical = 15
+gaps.outer.left = 0
+gaps.outer.bottom = 0
+gaps.outer.top = 0
+gaps.outer.right = 0
+
+# New: when focus moves to the other monitor, the mouse moves there too, but
+# only if it is not on that monitor already. Remove the line to turn it off.
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+
+# The border around the focused window, as in yabairc. If borders already
+# runs, it takes the new settings and exits.
+after-startup-command = [
+  'exec-and-forget /etc/profiles/per-user/$USER/bin/borders active_color=0xff8caaee inactive_color=0x00000000 width=4.0',
+]
+
+# Workspaces that stay in the menu bar list when they are empty.
+persistent-workspaces = ['1', '2', '3', '4', '5']
+
+# As under yabai: 1-4 on the main monitor, 5 on the laptop. When the monitor
+# sleeps or is unplugged, AeroSpace moves them to the laptop, and back when it
+# returns. That replaces yabai/.config/yabai/layout.sh. 6-9 open on the
+# monitor that has focus.
+[workspace-to-monitor-force-assignment]
+1 = 'main'
+2 = 'main'
+3 = 'main'
+4 = 'main'
+5 = ['built-in', 'main']
+
+# The app rules from yabairc that match something. AeroSpace floats dialogs
+# and windows without a fullscreen button by itself, which covers the
+# "Preferences$" title rule. Get app ids with `aerospace list-apps`.
+[[on-window-detected]]
+if = 'test %{app-bundle-id} = com.apple.systempreferences'
+run = 'layout floating'
+
+[[on-window-detected]]
+if = 'test %{app-bundle-id} = com.apple.MobileSMS'
+run = 'layout floating'
+
+[[on-window-detected]]
+if = 'test %{app-bundle-id} = com.apple.ActivityMonitor'
+run = 'layout floating'
+
+[[on-window-detected]]
+if = "test %{app-bundle-id} = com.google.Chrome && test %{window-title} = 'Picture in Picture'"
+run = 'layout floating'
+
+[[on-window-detected]]
+if = 'test %{app-name} ~= wispr'
+run = 'layout floating'
+
+[[on-window-detected]]
+if = 'test %{app-bundle-id} = com.googlecode.iterm2 || test %{app-bundle-id} = com.microsoft.VSCode'
+run = 'move-node-to-workspace 2'
+
+[[on-window-detected]]
+if = 'test %{app-bundle-id} = com.microsoft.teams2'
+run = 'move-node-to-workspace 5'
+
+[mode.main.binding]
+# Focus. h and l go on to the other monitor at the edge, like focus.sh did.
+# j and k step through a stack (accordion) and start over at the end.
+alt-h = 'focus --boundaries all-monitors-outer-frame left'
+alt-l = 'focus --boundaries all-monitors-outer-frame right'
+alt-j = 'focus --wrap-around down'
+alt-k = 'focus --wrap-around up'
+# Every window on the workspace in turn, like stack.next and stack.prev.
+alt-p = 'focus --wrap-around dfs-next'
+alt-n = 'focus --wrap-around dfs-prev'
+# The other monitor.
+alt-shift-p = 'focus-monitor --wrap-around next'
+
+# Move the window. Next to another window this is the same as yabai's swap.
+# At the edge of the screen it goes on to the other monitor. Across nested
+# windows it moves into or out of them; see README.md.
+alt-shift-h = 'move --boundaries all-monitors-outer-frame left'
+alt-shift-j = 'move --boundaries all-monitors-outer-frame down'
+alt-shift-k = 'move --boundaries all-monitors-outer-frame up'
+alt-shift-l = 'move --boundaries all-monitors-outer-frame right'
+
+# Stack the window with its neighbour, like yabai --stack.
+alt-ctrl-shift-h = 'join-with left && layout accordion'
+alt-ctrl-shift-j = 'join-with down && layout accordion'
+alt-ctrl-shift-k = 'join-with up && layout accordion'
+alt-ctrl-shift-l = 'join-with right && layout accordion'
+
+# Split with the neighbour, side by side across the other way. yabai's
+# --insert chose this before a window opened; join-with does it afterwards.
+alt-ctrl-h = 'join-with left'
+alt-ctrl-j = 'join-with down'
+alt-ctrl-k = 'join-with up'
+alt-ctrl-l = 'join-with right'
+
+# Resize the focused window. h and l: narrower and wider. k and j: shorter
+# and taller.
+ctrl-cmd-h = 'resize width -120'
+ctrl-cmd-l = 'resize width +120'
+ctrl-cmd-k = 'resize height -120'
+ctrl-cmd-j = 'resize height +120'
+alt-b = 'balance-sizes'
+alt-shift-0 = 'balance-sizes'
+
+# Layout of the group the focused window is in. With no stacks or splits
+# inside it, that group is the whole workspace, as in yabai.
+alt-e = 'layout tiles'              # yabai: bsp
+alt-s = 'layout accordion'          # yabai: stack
+alt-y = 'layout horizontal vertical' # yabai: toggle split
+alt-t = 'layout floating tiling'    # yabai floated the whole space; this floats one window
+
+alt-f = 'fullscreen'
+alt-shift-f = 'macos-native-fullscreen'
+alt-w = 'close'
+alt-shift-r = 'reload-config'
+
+# Workspaces. 6-9 are new: AeroSpace makes workspaces when they are needed.
+alt-1 = 'workspace 1'
+alt-2 = 'workspace 2'
+alt-3 = 'workspace 3'
+alt-4 = 'workspace 4'
+alt-5 = 'workspace 5'
+alt-6 = 'workspace 6'
+alt-7 = 'workspace 7'
+alt-8 = 'workspace 8'
+alt-9 = 'workspace 9'
+# New: the workspace you were on before.
+alt-tab = 'workspace-back-and-forth'
+
+# Send the window to a workspace and stay where you are.
+alt-shift-1 = 'move-node-to-workspace 1'
+alt-shift-2 = 'move-node-to-workspace 2'
+alt-shift-3 = 'move-node-to-workspace 3'
+alt-shift-4 = 'move-node-to-workspace 4'
+alt-shift-5 = 'move-node-to-workspace 5'
+alt-shift-6 = 'move-node-to-workspace 6'
+alt-shift-7 = 'move-node-to-workspace 7'
+alt-shift-8 = 'move-node-to-workspace 8'
+alt-shift-9 = 'move-node-to-workspace 9'
+# Send the window to the previous workspace and go with it. AeroSpace has
+# no command for that, so this goes back first and then fetches the window.
+alt-shift-b = '''exec-and-forget w=$(aerospace list-windows --focused --format '%{window-id}') && aerospace workspace-back-and-forth && aerospace move-node-to-workspace --window-id "$w" "$(aerospace list-workspaces --focused)" && aerospace focus --window-id "$w"'''
+
+# New: service mode. Press alt-shift-; and then one of the keys below.
+alt-shift-semicolon = 'mode service'
+
+[mode.service.binding]
+esc = ['reload-config', 'mode main']
+r = ['flatten-workspace-tree', 'mode main']              # undo all stacks and splits
+f = ['layout floating tiling', 'mode main']              # float or tile the window
+backspace = ['close-all-windows-but-current', 'mode main']
