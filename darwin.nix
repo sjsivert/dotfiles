@@ -66,6 +66,10 @@ in
     casks = lists.casks;
   };
 
+  # ctrl-cmd and drag anywhere in a window moves it. AeroSpace has nothing
+  # like the alt-drag yabai had. Apps pick it up when they start.
+  system.defaults.NSGlobalDomain.NSWindowShouldDragOnGesture = true;
+
   # iTerm2 loads its settings from the repo (SETUP.md step 6).
   system.defaults.CustomUserPreferences."com.googlecode.iterm2" = {
     PrefsCustomFolder = "/Users/${user}/dotfiles/macos/iterm2";
