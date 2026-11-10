@@ -13,6 +13,7 @@ flux-app
 font-hack-nerd-font
 font-jetbrains-mono
 font-monaspace
+ghostty
 google-chrome
 google-drive
 homerow

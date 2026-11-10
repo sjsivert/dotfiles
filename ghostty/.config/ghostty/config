@@ -1,0 +1,20 @@
+# Ghostty. Links to ~/.config/ghostty through home.nix (not stow).
+# Run `ghostty +show-config --default --docs` for every option.
+
+# Same font as the iTerm2 profile. Ligatures are on by default.
+font-family = Monaspace Neon
+font-size = 12
+
+# iTerm2 used its light default. This follows macOS appearance instead.
+# `ghostty +list-themes` previews the others.
+theme = light:Builtin Light,dark:Builtin Dark
+
+cursor-style-blink = true
+scrollbar = never
+
+# Keep Option as Option. On a Norwegian keyboard it types [ ] { } @ and |.
+# macos-option-as-alt = false
+
+# After ssh, remote hosts (the HPC clusters) do not know TERM=xterm-ghostty.
+# This copies the terminfo over, or falls back to xterm-256color.
+shell-integration-features = ssh-env,ssh-terminfo

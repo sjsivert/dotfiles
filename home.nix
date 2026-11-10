@@ -41,6 +41,7 @@ in
   };
 
   xdg.configFile = {
+    "ghostty".source = link "ghostty/.config/ghostty";
     "git".source = link "git/.config/git";
     "lazygit".source = link "lazygit/.config/lazygit";
     "nix/nix.conf".source = link "nix/.config/nix/nix.conf";
