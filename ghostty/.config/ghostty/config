@@ -5,12 +5,25 @@
 font-family = Monaspace Neon
 font-size = 12
 
-# iTerm2 used its light default. This follows macOS appearance instead.
-# `ghostty +list-themes` previews the others.
-theme = light:Builtin Light,dark:Builtin Dark
+# Nord, as in tmux (nord-tmux), alacritty and termite. nvim uses Catppuccin
+# Frappe. `ghostty +list-themes` previews the others.
+theme = Nord
 
 cursor-style-blink = true
 scrollbar = never
+
+# Minimal window: no title bar and no close, minimize and zoom buttons.
+# Move windows with ctrl-cmd and drag (darwin.nix), resize from the edges.
+macos-titlebar-style = hidden
+window-padding-x = 8
+window-padding-y = 6
+window-padding-balance = true
+
+# Cursor trail that follows the cursor between tmux panes and nvim splits.
+# From github.com/sahaj-b/ghostty-cursor-shaders (MIT), see shaders/LICENSE.
+# Tune DURATION and TRAIL_SIZE at the top of the file.
+custom-shader = shaders/cursor_warp.glsl
+custom-shader-animation = always
 
 # Keep Option as Option. On a Norwegian keyboard it types [ ] { } @ and |.
 # macos-option-as-alt = false
