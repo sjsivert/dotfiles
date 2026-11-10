@@ -1,21 +1,18 @@
-# AeroSpace, on trial as a replacement for yabai and skhd (yabai/.yabairc and
-# yabai/.skhdrc). A key does the same as in skhdrc wherever AeroSpace has
-# something close. README.md next to this file lists what differs and how to
-# switch between the two with wm.sh.
+# AeroSpace, the window manager. It replaced yabai and skhd in November 2026,
+# and the keys still do what they did in skhd wherever AeroSpace has
+# something close. README.md next to this file lists the keys.
 #
 #   https://nikitabobko.github.io/AeroSpace/guide
 #   https://nikitabobko.github.io/AeroSpace/commands (or man aerospace-<command>)
 
 config-version = 2
 
-# wm.sh starts AeroSpace during the trial. yabai and skhd still start at
-# login, so a restart goes back to them.
-start-at-login = false
+start-at-login = true
 
 # Saving this file reloads it. alt-shift-r reloads by hand.
 auto-reload-config = true
 
-# Like window_gap 15 in yabairc, with no padding at the screen edges.
+# 15 between windows, as under yabai, and none at the screen edges.
 gaps.inner.horizontal = 15
 gaps.inner.vertical = 15
 gaps.outer.left = 0
@@ -29,7 +26,7 @@ gaps.outer.right = [{ monitor.main = 63 }, 0]
 # only if it is not on that monitor already. Remove the line to turn it off.
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 
-# The border around the focused window, as in yabairc. If borders already
+# The border around the focused window. If borders already
 # runs, it takes the new settings and exits. Sketchybar does the same.
 after-startup-command = [
   'exec-and-forget /etc/profiles/per-user/$USER/bin/borders active_color=0xff8caaee inactive_color=0x00000000 width=4.0',
@@ -52,10 +49,9 @@ persistent-workspaces = ['1', '2', '3', '4', '5']
 [exec.env-vars]
 PATH = '/etc/profiles/per-user/${USER}/bin:/opt/homebrew/bin:/opt/homebrew/sbin:${PATH}'
 
-# As under yabai: 1-4 on the main monitor, 5 on the laptop. When the monitor
-# sleeps or is unplugged, AeroSpace moves them to the laptop, and back when it
-# returns. That replaces yabai/.config/yabai/layout.sh. 6-9 open on the
-# monitor that has focus.
+# 1-4 on the main monitor, 5 on the laptop. When the monitor sleeps or is
+# unplugged, AeroSpace moves them to the laptop, and back when it returns.
+# 6-9 open on the monitor that has focus.
 [workspace-to-monitor-force-assignment]
 1 = 'main'
 2 = 'main'
@@ -63,9 +59,8 @@ PATH = '/etc/profiles/per-user/${USER}/bin:/opt/homebrew/bin:/opt/homebrew/sbin:
 4 = 'main'
 5 = ['built-in', 'main']
 
-# The app rules from yabairc that match something. AeroSpace floats dialogs
-# and windows without a fullscreen button by itself, which covers the
-# "Preferences$" title rule. Get app ids with `aerospace list-apps`.
+# AeroSpace floats dialogs and windows without a fullscreen button by itself,
+# which covers most settings windows. Get app ids with `aerospace list-apps`.
 [[on-window-detected]]
 if = 'test %{app-bundle-id} = com.apple.systempreferences'
 run = 'layout floating'
@@ -91,12 +86,12 @@ run = 'layout floating'
 if = 'test %{app-name} = choose'
 run = 'layout floating'
 
-# Not in yabairc: Finder floats, as in the DevOps Toolbox video.
+# Finder floats, as in the DevOps Toolbox video.
 [[on-window-detected]]
 if = 'test %{app-bundle-id} = com.apple.finder'
 run = 'layout floating'
 
-# yabairc also sent new iTerm windows to 2. Here they open where you are.
+# Terminal windows open on the workspace you are on.
 [[on-window-detected]]
 if = 'test %{app-bundle-id} = com.microsoft.VSCode'
 run = 'move-node-to-workspace 2'
@@ -106,7 +101,7 @@ if = 'test %{app-bundle-id} = com.microsoft.teams2'
 run = 'move-node-to-workspace 5'
 
 [mode.main.binding]
-# Focus. h and l go on to the other monitor at the edge, like focus.sh did.
+# Focus. h and l go on to the other monitor at the edge.
 # j and k step through a stack (accordion) and start over at the end.
 alt-h = 'focus --boundaries all-monitors-outer-frame left'
 alt-l = 'focus --boundaries all-monitors-outer-frame right'

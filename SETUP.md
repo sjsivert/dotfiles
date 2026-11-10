@@ -87,7 +87,7 @@ prints paths under `/etc/profiles/per-user/`, and `which claude` finds
 ## 2. Other stow packages
 
 ```sh
-cd ~/dotfiles && stow intellij yabai
+cd ~/dotfiles && stow intellij aerospace sketchybar
 ```
 
 Do not stow the packages Home Manager links in step 1.
@@ -156,7 +156,7 @@ Settings > Community plugins, and the stowed `data.json` is picked up.
 
 ```sh
 cd ~/dotfiles && stow karabiner
-yabai --start-service && skhd --start-service
+open -a AeroSpace
 ```
 
 `karabiner` folds on purpose, so `~/.config/karabiner` becomes one link.
@@ -164,10 +164,20 @@ Karabiner-Elements does not notice changes to a linked `karabiner.json`, so
 the whole folder has to be the link. If Karabiner already created that folder, quit Karabiner,
 move the folder aside (ask first), stow, then start Karabiner again.
 
-**[user]** On first launch, approve Karabiner's driver extension and Input
-Monitoring in System Settings. Grant yabai and skhd Accessibility access.
+AeroSpace is the window manager. Its config, from step 2, starts it at login,
+and it starts JankyBorders and Sketchybar. `aerospace/.config/aerospace/README.md`
+lists the keys.
 
-Check: a Karabiner remap works, and `yabai -m query --spaces` returns JSON.
+**[user]** On first launch, approve Karabiner's driver extension and Input
+Monitoring in System Settings. Grant AeroSpace Accessibility access, then
+open it again. In System Settings > Displays > Arrange, leave a free bottom
+corner on every display: AeroSpace parks hidden windows there. Turn on
+Desktop & Dock > Group windows by application, or Mission Control shows
+AeroSpace's windows very small.
+
+Check: a Karabiner remap works, `aerospace list-workspaces --focused` prints
+a workspace, and the Sketchybar bar shows down the right edge of the main
+display.
 
 ## 6. iTerm2
 

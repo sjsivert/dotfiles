@@ -22,7 +22,7 @@ in
   # The tools are listed in packages/nix.txt.
   home.packages = map (name: lib.getAttrFromPath (lib.splitString "." name) pkgs) lists.nix;
 
-  # These were stow packages. Mac app configs (karabiner, yabai, zed, vscode,
+  # These were stow packages. Mac app configs (karabiner, aerospace, zed, vscode,
   # cursor, claude, agents) are still stowed; see SETUP.md.
   home.file = {
     ".zshrc".source = link "zsh/.zshrc";

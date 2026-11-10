@@ -21,7 +21,7 @@ go
 gotop
 htop
 imagemagick
-jankyborders  darwin  # borders: the focused-window border. yabai/.yabairc starts it.
+jankyborders  darwin  # borders: the focused-window border. aerospace.toml starts it.
 jq
 jump
 kubectl

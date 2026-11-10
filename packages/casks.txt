@@ -22,6 +22,7 @@ karabiner-elements
 keepingyouawake
 keycastr
 macfuse
+nikitabobko/tap/aerospace
 notion
 obsidian
 openvpn-connect

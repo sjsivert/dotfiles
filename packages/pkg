@@ -34,8 +34,8 @@ autoload -U colors && colors
 
 is_mac() { [[ $OSTYPE == darwin* ]] }
 
-# The entry in a list file for a name, or nothing. "yabai" also finds
-# "asmvik/formulae/yabai".
+# The entry in a list file for a name, or nothing. "aerospace" also finds
+# "nikitabobko/tap/aerospace".
 find_entry() {
   [[ -f $2 ]] || return 0
   awk -v n="$1" '

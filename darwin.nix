@@ -10,7 +10,7 @@ let
     platform = pkgs.stdenv.hostPlatform;
   };
 
-  # asmvik/formulae/yabai comes from the tap asmvik/formulae.
+  # nikitabobko/tap/aerospace comes from the tap nikitabobko/tap.
   taps = lib.unique (
     map (name: lib.concatStringsSep "/" (lib.take 2 (lib.splitString "/" name))) (
       builtins.filter (lib.hasInfix "/") (lists.brews ++ lists.casks)

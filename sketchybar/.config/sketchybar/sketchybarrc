@@ -1,5 +1,5 @@
 #!/bin/sh
-# Sketchybar, on trial with AeroSpace (aerospace/). A bar down the right edge
+# Sketchybar, with AeroSpace (aerospace/). A bar down the right edge
 # of the main monitor, as in the DevOps Toolbox video, with the AeroSpace
 # workspaces: the focused one in a blue box, the ones with windows white and
 # the empty ones grey. 6-9 show only while they have windows. Click a number

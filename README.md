@@ -22,7 +22,7 @@ or `home-manager`, `brew` and `git`. To look something up, search for those
 tools rather than `pkg`.
 
 The other top-level folders are GNU stow packages for Mac apps (karabiner,
-yabai, zed, vscode, cursor, claude, agents). The i3, sway, rofi, termite and
+aerospace, sketchybar, zed, vscode, cursor, claude, agents). The i3, sway, rofi, termite and
 other X11 packages are from an old Arch Linux machine and are not used.
 
 ## New Mac
