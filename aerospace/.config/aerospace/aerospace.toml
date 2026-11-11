@@ -167,6 +167,10 @@ alt-8 = 'workspace 8'
 alt-9 = 'workspace 9'
 # New: the workspace you were on before.
 alt-tab = 'workspace-back-and-forth'
+# Previous and next workspace. BetterTouchTool sends these on a three-finger
+# swipe, since AeroSpace does not use macOS Spaces.
+alt-left = 'workspace --wrap-around prev'
+alt-right = 'workspace --wrap-around next'
 
 # Send the window to a workspace and go with it. skhd stayed behind.
 alt-shift-1 = 'move-node-to-workspace --focus-follows-window 1'
