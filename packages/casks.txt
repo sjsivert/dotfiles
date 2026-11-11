@@ -4,7 +4,6 @@
 1password
 1password-cli
 anki
-bettertouchtool
 chatgpt
 claude
 cleanshot  # held at 4.8.11, see darwin.nix

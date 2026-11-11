@@ -65,7 +65,6 @@ Ikonet i menylinjen og Sketchybar viser hvilket workspace du står på.
 |---|---|
 | `alt-g` | Søk i alle vinduer i en søkeboks og hopp til det du velger. Escape lukker den. |
 | `alt-tab` | Workspacet du var på sist |
-| `alt-left` / `alt-right` | Forrige / neste workspace (BetterTouchTool sender dem ved sveip) |
 | `alt-6` … `alt-9` | Workspace 6–9. De åpner på skjermen som har fokus. |
 | `alt-shift-;` | Service mode. Trykk så en av tastene under. |
 | … `r` | Fjern alle grupper og stabler på workspacet |
