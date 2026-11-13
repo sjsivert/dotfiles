@@ -146,3 +146,8 @@ ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
 source "${ZINIT_HOME}/zinit.zsh"
 
 autoload -U compinit && compinit -u
+
+# Tab opens a menu you can move through with the arrow keys; Enter accepts.
+zstyle ':completion:*' menu select
+# Shift-Tab goes backwards in the menu.
+bindkey '^[[Z' reverse-menu-complete
