@@ -6,6 +6,7 @@ autojump
 bat
 bfg-repo-cleaner
 choose-gui  # alt-g in aerospace/ picks a window with it
+devenv  # repos with devenv.nix: their .envrc runs `devenv direnvrc`
 direnv
 docker-compose
 duckdb
@@ -18,6 +19,7 @@ git-lfs  # git/.gitconfig has the lfs filter. Don't run `git lfs install`: it re
 gitui
 glab
 go
+gopass
 gotop
 htop
 imagemagick
@@ -43,6 +45,7 @@ sketchybar  # the bar with the AeroSpace workspaces (sketchybar/)
 speedtest-cli
 starship
 stow
+superfile
 tmux
 tree
 tree-sitter  # LazyVim's nvim-treesitter (main branch) compiles parsers with it.
