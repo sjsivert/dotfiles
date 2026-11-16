@@ -18,6 +18,7 @@ git-filter-repo
 git-lfs  # git/.gitconfig has the lfs filter. Don't run `git lfs install`: it rewrites that file.
 gitui
 glab
+gnupg
 go
 gopass
 gotop
