@@ -33,3 +33,4 @@ custom-shader-animation = always
 # After ssh, remote hosts (the HPC clusters) do not know TERM=xterm-ghostty.
 # This copies the terminfo over, or falls back to xterm-256color.
 shell-integration-features = ssh-env,ssh-terminfo
+shell-integration = zsh
