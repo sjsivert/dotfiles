@@ -54,6 +54,7 @@ alias flush="docker compose exec -it redis redis-cli FLUSHALL"
 alias claudeyolo="CLAUDE_CODE_NO_FLICKER=1 claude --dangerously-skip-permissions"
 alias claude="CLAUDE_CODE_NO_FLICKER=1 claude"
 alias claudesafe="CLAUDE_CODE_NO_FLICKER=1 claude --sandbox"
+alias clauderemote="claude --remote-control-session-name-prefix"
 alias lgs="node ~/code/gitreview/bin/gitreview.js"
 alias spf="superfile"
 
