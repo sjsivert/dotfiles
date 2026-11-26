@@ -1,5 +1,7 @@
 git:
   autoStageResolvedConflicts: false
   overrideGpg: true
+  log:
+    showGraph: always
 gui:
   promptToReturnFromSubprocess: false
