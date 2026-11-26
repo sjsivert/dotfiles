@@ -20,8 +20,8 @@ zshaddhistory() {
 }
 
 sshop() {
-  local item="$1"; shift
-  (( $# )) || set -- "$item"
-  OP_SSH_ITEM="$item" SSH_ASKPASS="$HOME/.ssh/op-otp-askpass" \
+  # All arguments go to ssh. The 1Password item defaults to "olivia";
+  # override with SSHOP_ITEM=other sshop host.
+  OP_SSH_ITEM="${SSHOP_ITEM:-olivia}" SSH_ASKPASS="$HOME/.ssh/op-otp-askpass" \
   SSH_ASKPASS_REQUIRE=force ssh "$@"
 }
