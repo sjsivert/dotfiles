@@ -330,12 +330,7 @@ Fill in at PR creation time using the harness and model lookup tables below.
 | Codex | `Codex` | (omit logo param) | `000000` |
 | Gemini CLI | `Gemini_CLI` | `googlegemini` | `4285F4` |
 
-**Model slug:** Replace spaces with underscores in the model name. Append context window and thinking level in parentheses if known, separated by commas. Examples:
-
-- `Opus_4.6_(1M,_Extended_Thinking)`
-- `GPT_5.4_(High)`
-- `Sonnet_4.6_(200K)`
-- `Opus_4.6` (if context and thinking level are unknown)
+**Model slug:** Use the running model's display name with spaces replaced by underscores (for example `<Model_Name>_<version>`). Append context window and thinking level in parentheses only if you know them.
 
 ### Step 7: Create or update the PR
 
