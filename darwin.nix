@@ -66,6 +66,11 @@ in
     casks = lists.casks;
   };
 
+  # A launchd agent keeps Sketchybar running and restarts it if it dies or a
+  # switch replaces it. AeroSpace's after-startup-command only starts it once.
+  # It reads ~/.config/sketchybar/sketchybarrc.
+  services.sketchybar.enable = true;
+
   # ctrl-cmd and drag anywhere in a window moves it. AeroSpace has nothing
   # like the alt-drag yabai had. Apps pick it up when they start.
   system.defaults.NSGlobalDomain.NSWindowShouldDragOnGesture = true;
